@@ -1,0 +1,1914 @@
+generated_at: '2026-12-02T06:37:35.884967+00:00'
+cities:
+- name: Delhi
+  state: Delhi
+  lat: 28.6139
+  lon: 77.209
+  stations:
+  - location_id: 5586
+    name: Sirifort, Delhi - CPCB
+    lat: 28.5504249
+    lon: 77.2159377
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12234764
+        unit: ppb
+      no2:
+        id: 12234766
+        unit: ppb
+      o3:
+        id: 12234767
+        unit: µg/m³
+      pm10:
+        id: 12234768
+        unit: µg/m³
+      pm25:
+        id: 12234769
+        unit: µg/m³
+      so2:
+        id: 12234771
+        unit: ppb
+    last_seen: '2026-12-02T01:15:00+00:00'
+  - location_id: 6938
+    name: Vivek Vihar, Delhi - DPCC
+    lat: 28.672342
+    lon: 77.31526
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12235128
+        unit: ppb
+      no2:
+        id: 12235130
+        unit: ppb
+      o3:
+        id: 12235131
+        unit: µg/m³
+      pm10:
+        id: 12235132
+        unit: µg/m³
+      pm25:
+        id: 12235133
+        unit: µg/m³
+      so2:
+        id: 12235135
+        unit: ppb
+    last_seen: '2026-12-02T01:15:00+00:00'
+  - location_id: 8475
+    name: Sonia Vihar, Delhi - DPCC
+    lat: 28.710508
+    lon: 77.249485
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12235105
+        unit: ppb
+      no2:
+        id: 12235107
+        unit: ppb
+      o3:
+        id: 12235108
+        unit: µg/m³
+      pm10:
+        id: 12235109
+        unit: µg/m³
+      pm25:
+        id: 12235110
+        unit: µg/m³
+      so2:
+        id: 12235112
+        unit: ppb
+    last_seen: '2026-12-02T01:15:00+00:00'
+- name: Patna
+  state: Bihar
+  lat: 25.5941
+  lon: 85.1376
+  stations:
+  - location_id: 10697
+    name: Samanpura, Patna - BSPCB
+    lat: 25.596727
+    lon: 85.085624
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236106
+        unit: ppb
+      no2:
+        id: 12236108
+        unit: ppb
+      o3:
+        id: 12236109
+        unit: µg/m³
+      pm10:
+        id: 12236110
+        unit: µg/m³
+      pm25:
+        id: 12236111
+        unit: µg/m³
+      so2:
+        id: 12236113
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+  - location_id: 10599
+    name: Rajbansi Nagar, Patna - BSPCB
+    lat: 25.599486
+    lon: 85.113666
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236097
+        unit: ppb
+      no2:
+        id: 12236099
+        unit: ppb
+      o3:
+        id: 12236100
+        unit: µg/m³
+      pm10:
+        id: 12236101
+        unit: µg/m³
+      pm25:
+        id: 12236102
+        unit: µg/m³
+      so2:
+        id: 12236104
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+  - location_id: 10630
+    name: Govt. High School Shikarpur, Patna - BSPCB
+    lat: 25.592539
+    lon: 85.227158
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236177
+        unit: ppb
+      no2:
+        id: 12236179
+        unit: ppb
+      o3:
+        id: 12236180
+        unit: µg/m³
+      pm10:
+        id: 12236181
+        unit: µg/m³
+      pm25:
+        id: 12236182
+        unit: µg/m³
+      so2:
+        id: 12236184
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+- name: Mumbai
+  state: Maharashtra
+  lat: 19.076
+  lon: 72.8777
+  stations:
+  - location_id: 3409323
+    name: Worli, Mumbai - MPCB
+    lat: 18.9936162
+    lon: 72.8128113
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12235909
+        unit: ppb
+      no2:
+        id: 12235911
+        unit: ppb
+      o3:
+        id: 12235912
+        unit: µg/m³
+      pm10:
+        id: 12235913
+        unit: µg/m³
+      pm25:
+        id: 12235914
+        unit: µg/m³
+      so2:
+        id: 12235916
+        unit: ppb
+    last_seen: '2026-12-02T01:15:00+00:00'
+  - location_id: 12039
+    name: Khindipada-Bhandup West, Mumbai - IITM
+    lat: 19.164394
+    lon: 72.928297
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236389
+        unit: ppb
+      no2:
+        id: 12236391
+        unit: ppb
+      o3:
+        id: 12236392
+        unit: µg/m³
+      pm10:
+        id: 12236393
+        unit: µg/m³
+      pm25:
+        id: 12236394
+        unit: µg/m³
+      so2:
+        id: 12236396
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+  - location_id: 3409471
+    name: Sector-2E Kalamboli, Navi Mumbai - MPCB
+    lat: 19.02579
+    lon: 73.10297
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12238271
+        unit: ppb
+      no2:
+        id: 12238273
+        unit: ppb
+      o3:
+        id: 12238274
+        unit: µg/m³
+      pm10:
+        id: 12238275
+        unit: µg/m³
+      pm25:
+        id: 12238276
+        unit: µg/m³
+      so2:
+        id: 12238278
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+- name: Kolkata
+  state: West Bengal
+  lat: 22.5726
+  lon: 88.3639
+  stations:
+  - location_id: 10633
+    name: Victoria, Kolkata - WBPCB
+    lat: 22.5448082
+    lon: 88.3403691
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12235675
+        unit: ppb
+      no2:
+        id: 12235677
+        unit: ppb
+      o3:
+        id: 12235678
+        unit: µg/m³
+      pm10:
+        id: 12235679
+        unit: µg/m³
+      pm25:
+        id: 12235680
+        unit: µg/m³
+      so2:
+        id: 12235682
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+  - location_id: 10904
+    name: Rabindra Sarobar, Kolkata - WBPCB
+    lat: 22.51106
+    lon: 88.35142
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12235962
+        unit: ppb
+      no2:
+        id: 12235964
+        unit: ppb
+      o3:
+        id: 12235965
+        unit: µg/m³
+      pm10:
+        id: 12235966
+        unit: µg/m³
+      pm25:
+        id: 12235967
+        unit: µg/m³
+      so2:
+        id: 12235969
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+  - location_id: 3409320
+    name: Rabindra Bharati University, Kolkata - WBPCB
+    lat: 22.627875
+    lon: 88.3804
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12235560
+        unit: ppb
+      no2:
+        id: 12235562
+        unit: ppb
+      o3:
+        id: 12235563
+        unit: µg/m³
+      pm10:
+        id: 12235564
+        unit: µg/m³
+      pm25:
+        id: 12235565
+        unit: µg/m³
+      so2:
+        id: 12235567
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+- name: Chennai
+  state: Tamil Nadu
+  lat: 13.0827
+  lon: 80.2707
+  stations:
+  - location_id: 5655
+    name: Velachery Res. Area, Chennai - CPCB
+    lat: 13.0052189
+    lon: 80.2398125
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12235526
+        unit: ppb
+      no2:
+        id: 12235528
+        unit: ppb
+      o3:
+        id: 12235529
+        unit: µg/m³
+      pm10:
+        id: 12235530
+        unit: µg/m³
+      pm25:
+        id: 12235531
+        unit: µg/m³
+      so2:
+        id: 12235533
+        unit: ppb
+    last_seen: '2026-12-02T01:15:00+00:00'
+  - location_id: 11578
+    name: Royapuram, Chennai - TNPCB
+    lat: 13.1036
+    lon: 80.2909
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236294
+        unit: ppb
+      no2:
+        id: 12236296
+        unit: ppb
+      o3:
+        id: 12236297
+        unit: µg/m³
+      pm10:
+        id: 12236298
+        unit: µg/m³
+      pm25:
+        id: 12236299
+        unit: µg/m³
+      so2:
+        id: 12236301
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+  - location_id: 11579
+    name: Kodungaiyur, Chennai - TNPCB
+    lat: 13.1278
+    lon: 80.2642
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236303
+        unit: ppb
+      no2:
+        id: 12236305
+        unit: ppb
+      o3:
+        id: 12236306
+        unit: µg/m³
+      pm10:
+        id: 12236307
+        unit: µg/m³
+      pm25:
+        id: 12236308
+        unit: µg/m³
+      so2:
+        id: 12236310
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+- name: Bengaluru
+  state: Karnataka
+  lat: 12.9716
+  lon: 77.5946
+  stations:
+  - location_id: 6975
+    name: Silk Board, Bengaluru - KSPCB
+    lat: 12.917348
+    lon: 77.622813
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12235280
+        unit: ppb
+      no2:
+        id: 12235282
+        unit: ppb
+      o3:
+        id: 12235283
+        unit: µg/m³
+      pm10:
+        id: 12235284
+        unit: µg/m³
+      pm25:
+        id: 12235285
+        unit: µg/m³
+      so2:
+        id: 12235287
+        unit: ppb
+    last_seen: '2026-12-02T01:15:00+00:00'
+  - location_id: 3409393
+    name: Shivapura_Peenya, Bengaluru - KSPCB
+    lat: 13.0246342
+    lon: 77.5080115
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12237640
+        unit: ppb
+      no2:
+        id: 12237642
+        unit: ppb
+      o3:
+        id: 12237643
+        unit: µg/m³
+      pm10:
+        id: 12237644
+        unit: µg/m³
+      pm25:
+        id: 12237645
+        unit: µg/m³
+      so2:
+        id: 12237647
+        unit: ppb
+    last_seen: '2026-12-02T01:15:00+00:00'
+  - location_id: 6973
+    name: Jayanagar 5th Block, Bengaluru - KSPCB
+    lat: 12.920984
+    lon: 77.584908
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12235262
+        unit: ppb
+      no2:
+        id: 12235264
+        unit: ppb
+      o3:
+        id: 12235265
+        unit: µg/m³
+      pm10:
+        id: 12235266
+        unit: µg/m³
+      pm25:
+        id: 12235267
+        unit: µg/m³
+      so2:
+        id: 12235269
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+- name: Hyderabad
+  state: Telangana
+  lat: 17.385
+  lon: 78.4867
+  stations:
+  - location_id: 407
+    name: Zoo Park, Hyderabad - TSPCB
+    lat: 17.349694
+    lon: 78.451437
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12235578
+        unit: ppb
+      no2:
+        id: 12235580
+        unit: ppb
+      o3:
+        id: 12235581
+        unit: µg/m³
+      pm10:
+        id: 12235582
+        unit: µg/m³
+      pm25:
+        id: 12235583
+        unit: µg/m³
+      so2:
+        id: 12235585
+        unit: ppb
+    last_seen: '2026-12-02T01:15:00+00:00'
+  - location_id: 346258
+    name: Kokapet, Hyderabad - TSPCB
+    lat: 17.393559
+    lon: 78.33919399999999
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12237156
+        unit: ppb
+      no2:
+        id: 12237158
+        unit: ppb
+      o3:
+        id: 12237159
+        unit: µg/m³
+      pm10:
+        id: 12237160
+        unit: µg/m³
+      pm25:
+        id: 12237161
+        unit: µg/m³
+      so2:
+        id: 12237163
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+  - location_id: 5623
+    name: Central University, Hyderabad - TSPCB
+    lat: 17.460103
+    lon: 78.334361
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12242116
+        unit: ppb
+      no2:
+        id: 12242118
+        unit: ppb
+      o3:
+        id: 12242119
+        unit: µg/m³
+      pm10:
+        id: 12242120
+        unit: µg/m³
+      pm25:
+        id: 12242121
+        unit: µg/m³
+      so2:
+        id: 12242123
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+- name: Ahmedabad
+  state: Gujarat
+  lat: 23.0225
+  lon: 72.5714
+  stations:
+  - location_id: 228297
+    name: SVPI Airport Hansol, Ahmedabad - IITM
+    lat: 23.076793
+    lon: 72.627874
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236580
+        unit: ppb
+      no2:
+        id: 12236582
+        unit: ppb
+      o3:
+        id: 12236583
+        unit: µg/m³
+      pm10:
+        id: 12236584
+        unit: µg/m³
+      pm25:
+        id: 12236585
+        unit: µg/m³
+      so2:
+        id: 12236587
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+  - location_id: 228300
+    name: SAC ISRO Satellite, Ahmedabad - IITM
+    lat: 23.023389
+    lon: 72.515201
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236571
+        unit: ppb
+      no2:
+        id: 12236573
+        unit: ppb
+      o3:
+        id: 12236574
+        unit: µg/m³
+      pm10:
+        id: 12236575
+        unit: µg/m³
+      pm25:
+        id: 12236576
+        unit: µg/m³
+      so2:
+        id: 12236578
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+  - location_id: 228303
+    name: SAC ISRO Bopal, Ahmedabad - IITM
+    lat: 23.041137
+    lon: 72.456691
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236562
+        unit: ppb
+      no2:
+        id: 12236564
+        unit: ppb
+      o3:
+        id: 12236565
+        unit: µg/m³
+      pm10:
+        id: 12236566
+        unit: µg/m³
+      pm25:
+        id: 12236567
+        unit: µg/m³
+      so2:
+        id: 12236569
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+- name: Pune
+  state: Maharashtra
+  lat: 18.5204
+  lon: 73.8567
+  stations:
+  - location_id: 3409439
+    name: Savitribai Phule Pune University, Pune - MPCB
+    lat: 18.547056
+    lon: 73.826908
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12238000
+        unit: ppb
+      no2:
+        id: 12238002
+        unit: ppb
+      o3:
+        id: 12238003
+        unit: µg/m³
+      pm10:
+        id: 12238004
+        unit: µg/m³
+      pm25:
+        id: 12238005
+        unit: µg/m³
+      so2:
+        id: 12238007
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+  - location_id: 11613
+    name: Revenue Colony-Shivajinagar, Pune - IITM
+    lat: 18.530085
+    lon: 73.849598
+    provider: CPCB
+    parameters:
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      no2:
+        id: 12236460
+        unit: ppb
+      o3:
+        id: 12236461
+        unit: µg/m³
+      pm10:
+        id: 12236462
+        unit: µg/m³
+      pm25:
+        id: 12236463
+        unit: µg/m³
+      so2:
+        id: 12236465
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+  - location_id: 11609
+    name: Mhada Colony, Pune - IITM
+    lat: 18.57304
+    lon: 73.927715
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    sensors:
+      co:
+        id: 12236438
+        unit: ppb
+      no2:
+        id: 12236440
+        unit: ppb
+      o3:
+        id: 12236441
+        unit: µg/m³
+      pm10:
+        id: 12236442
+        unit: µg/m³
+      pm25:
+        id: 12236443
+        unit: µg/m³
+    last_seen: '2026-12-02T00:45:00+00:00'
+- name: Lucknow
+  state: Uttar Pradesh
+  lat: 26.8467
+  lon: 80.9462
+  stations:
+  - location_id: 2456
+    name: Talkatora District Industries Center, Lucknow - CPCB
+    lat: 26.83399722
+    lon: 80.8917361
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12235569
+        unit: ppb
+      no2:
+        id: 12235571
+        unit: ppb
+      o3:
+        id: 12235572
+        unit: µg/m³
+      pm10:
+        id: 12235573
+        unit: µg/m³
+      pm25:
+        id: 12235574
+        unit: µg/m³
+      so2:
+        id: 12235576
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+  - location_id: 229404
+    name: Kukrail Picnic Spot-1, Lucknow - UPPCB
+    lat: 26.90723
+    lon: 80.98579000000001
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236625
+        unit: ppb
+      no2:
+        id: 12236627
+        unit: ppb
+      o3:
+        id: 12236628
+        unit: µg/m³
+      pm10:
+        id: 12236629
+        unit: µg/m³
+      pm25:
+        id: 12236630
+        unit: µg/m³
+      so2:
+        id: 12236632
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+  - location_id: 5659
+    name: Lalbagh, Lucknow - CPCB
+    lat: 26.8458805
+    lon: 80.9365541
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12235517
+        unit: ppb
+      no2:
+        id: 12235519
+        unit: ppb
+      o3:
+        id: 12235520
+        unit: µg/m³
+      pm10:
+        id: 12235521
+        unit: µg/m³
+      pm25:
+        id: 12235522
+        unit: µg/m³
+      so2:
+        id: 12235524
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+- name: Kanpur
+  state: Uttar Pradesh
+  lat: 26.4499
+  lon: 80.3319
+  stations:
+  - location_id: 5662
+    name: Nehru Nagar, Kanpur - UPPCB
+    lat: 26.4703136
+    lon: 80.3229863
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12235509
+        unit: ppb
+      no2:
+        id: 12235510
+        unit: ppb
+      o3:
+        id: 12235511
+        unit: µg/m³
+      pm10:
+        id: 12235512
+        unit: µg/m³
+      pm25:
+        id: 12235513
+        unit: µg/m³
+      so2:
+        id: 12235515
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+  - location_id: 229252
+    name: NSI Kalyanpur, Kanpur - UPPCB
+    lat: 26.509953999999997
+    lon: 80.249612
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236688
+        unit: ppb
+      no2:
+        id: 12236690
+        unit: ppb
+      o3:
+        id: 12236691
+        unit: µg/m³
+      pm10:
+        id: 12236692
+        unit: µg/m³
+      pm25:
+        id: 12236693
+        unit: µg/m³
+      so2:
+        id: 12236695
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+  - location_id: 234568
+    name: FTI Kidwai Nagar, Kanpur - UPPCB
+    lat: 26.428282
+    lon: 80.327067
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236810
+        unit: ppb
+      no2:
+        id: 12236812
+        unit: ppb
+      o3:
+        id: 12236813
+        unit: µg/m³
+      pm10:
+        id: 12236814
+        unit: µg/m³
+      pm25:
+        id: 12236815
+        unit: µg/m³
+      so2:
+        id: 12236817
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+- name: Jaipur
+  state: Rajasthan
+  lat: 26.9124
+  lon: 75.7873
+  stations:
+  - location_id: 5633
+    name: Police Commissionerate, Jaipur - RSPCB
+    lat: 26.9164092
+    lon: 75.7994901
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12234800
+        unit: ppb
+      no2:
+        id: 12234802
+        unit: ppb
+      o3:
+        id: 12234803
+        unit: µg/m³
+      pm10:
+        id: 12234804
+        unit: µg/m³
+      pm25:
+        id: 12234805
+        unit: µg/m³
+      so2:
+        id: 12234807
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+  - location_id: 3409430
+    name: Mansarovar Sector-12, Jaipur - RSPCB
+    lat: 26.843698
+    lon: 75.766894
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12237946
+        unit: ppb
+      no2:
+        id: 12237948
+        unit: ppb
+      o3:
+        id: 12237949
+        unit: µg/m³
+      pm10:
+        id: 12237950
+        unit: µg/m³
+      pm25:
+        id: 12237951
+        unit: µg/m³
+      so2:
+        id: 12237953
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+  - location_id: 3409432
+    name: Sector-2 Murlipura, Jaipur - RSPCB
+    lat: 26.960669
+    lon: 75.771817
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12237964
+        unit: ppb
+      no2:
+        id: 12237966
+        unit: ppb
+      o3:
+        id: 12237967
+        unit: µg/m³
+      pm10:
+        id: 12237968
+        unit: µg/m³
+      pm25:
+        id: 12237969
+        unit: µg/m³
+      so2:
+        id: 12237971
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+- name: Chandigarh
+  state: Chandigarh
+  lat: 30.7333
+  lon: 76.7794
+  stations:
+  - location_id: 10914
+    name: Sector-25, Chandigarh - CPCC
+    lat: 30.751462
+    lon: 76.762879
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12235971
+        unit: ppb
+      no2:
+        id: 12235973
+        unit: ppb
+      o3:
+        id: 12235974
+        unit: µg/m³
+      pm10:
+        id: 12235975
+        unit: µg/m³
+      pm25:
+        id: 12235976
+        unit: µg/m³
+      so2:
+        id: 12235978
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+  - location_id: 233415
+    name: Sector 22, Chandigarh - CPCC
+    lat: 30.735567
+    lon: 76.77571400000001
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236801
+        unit: ppb
+      no2:
+        id: 12236803
+        unit: ppb
+      o3:
+        id: 12236804
+        unit: µg/m³
+      pm10:
+        id: 12236805
+        unit: µg/m³
+      pm25:
+        id: 12236806
+        unit: µg/m³
+      so2:
+        id: 12236808
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+  - location_id: 278418
+    name: Sector-53, Chandigarh - CPCC
+    lat: 30.719859000000003
+    lon: 76.738637
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12237003
+        unit: ppb
+      no2:
+        id: 12237005
+        unit: ppb
+      o3:
+        id: 12237006
+        unit: µg/m³
+      pm10:
+        id: 12237007
+        unit: µg/m³
+      pm25:
+        id: 12237008
+        unit: µg/m³
+      so2:
+        id: 12237010
+        unit: ppb
+    last_seen: '2026-11-30T05:30:00+00:00'
+- name: Guwahati
+  state: Assam
+  lat: 26.1445
+  lon: 91.7362
+  stations:
+  - location_id: 3409360
+    name: IITG, Guwahati - PCBA
+    lat: 26.202863600000004
+    lon: 91.70046436
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12237362
+        unit: ppb
+      no2:
+        id: 12237364
+        unit: ppb
+      o3:
+        id: 12237365
+        unit: µg/m³
+      pm10:
+        id: 12237366
+        unit: µg/m³
+      pm25:
+        id: 12237367
+        unit: µg/m³
+      so2:
+        id: 12237369
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+  - location_id: 3409390
+    name: LGBI Airport, Guwahati - PCBA
+    lat: 26.10887
+    lon: 91.58954399999999
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12237613
+        unit: ppb
+      no2:
+        id: 12237615
+        unit: ppb
+      o3:
+        id: 12237616
+        unit: µg/m³
+      pm10:
+        id: 12237617
+        unit: µg/m³
+      pm25:
+        id: 12237618
+        unit: µg/m³
+      so2:
+        id: 12237620
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+  - location_id: 42240
+    name: Pan Bazaar, Guwahati - APCB
+    lat: 26.1875
+    lon: 91.744194
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236485
+        unit: ppb
+      no2:
+        id: 12236487
+        unit: ppb
+      o3:
+        id: 12236488
+        unit: µg/m³
+      pm10:
+        id: 12236489
+        unit: µg/m³
+      pm25:
+        id: 12236490
+        unit: µg/m³
+      so2:
+        id: 12236491
+        unit: ppb
+    last_seen: '2026-12-02T00:30:00+00:00'
+- name: Varanasi
+  state: Uttar Pradesh
+  lat: 25.3176
+  lon: 82.9739
+  stations:
+  - location_id: 229195
+    name: Maldahiya, Varanasi - UPPCB
+    lat: 25.323929999999997
+    lon: 82.99687
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236697
+        unit: ppb
+      no2:
+        id: 12236699
+        unit: ppb
+      o3:
+        id: 12236700
+        unit: µg/m³
+      pm10:
+        id: 12236701
+        unit: µg/m³
+      pm25:
+        id: 12236702
+        unit: µg/m³
+      so2:
+        id: 12236704
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+  - location_id: 5590
+    name: Ardhali Bazar, Varanasi - UPPCB
+    lat: 25.3505986
+    lon: 82.9083074
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12235482
+        unit: ppb
+      no2:
+        id: 12235484
+        unit: ppb
+      o3:
+        id: 12235485
+        unit: µg/m³
+      pm10:
+        id: 12235486
+        unit: µg/m³
+      pm25:
+        id: 12235487
+        unit: µg/m³
+      so2:
+        id: 12235489
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+  - location_id: 228403
+    name: Bhelupur, Varanasi - UPPCB
+    lat: 25.301778
+    lon: 82.996789
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236670
+        unit: ppb
+      no2:
+        id: 12236672
+        unit: ppb
+      o3:
+        id: 12236673
+        unit: µg/m³
+      pm10:
+        id: 12236674
+        unit: µg/m³
+      pm25:
+        id: 12236675
+        unit: µg/m³
+      so2:
+        id: 12236677
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+- name: Gurugram
+  state: Haryana
+  lat: 28.4595
+  lon: 77.0266
+  stations:
+  - location_id: 301
+    name: Vikas Sadan, Gurugram - HSPCB
+    lat: 28.4501238
+    lon: 77.0263051
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 14258983
+        unit: ppb
+      no2:
+        id: 14258985
+        unit: ppb
+      o3:
+        id: 14258986
+        unit: µg/m³
+      pm10:
+        id: 14258987
+        unit: µg/m³
+      pm25:
+        id: 14258988
+        unit: µg/m³
+      so2:
+        id: 14258990
+        unit: ppb
+    last_seen: '2026-12-02T01:15:00+00:00'
+  - location_id: 10825
+    name: Sector-51, Gurugram - HSPCB
+    lat: 28.4227
+    lon: 77.0667
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236254
+        unit: ppb
+      no2:
+        id: 12236256
+        unit: ppb
+      o3:
+        id: 12236257
+        unit: µg/m³
+      pm10:
+        id: 12236258
+        unit: µg/m³
+      pm25:
+        id: 12236259
+        unit: µg/m³
+      so2:
+        id: 12236261
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+  - location_id: 10900
+    name: Teri Gram, Gurugram - HSPCB
+    lat: 28.4275
+    lon: 77.1465
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 14516015
+        unit: ppb
+      no2:
+        id: 14573420
+        unit: ppb
+      o3:
+        id: 12236249
+        unit: µg/m³
+      pm10:
+        id: 12236250
+        unit: µg/m³
+      pm25:
+        id: 12236251
+        unit: µg/m³
+      so2:
+        id: 14516016
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+- name: Bhopal
+  state: Madhya Pradesh
+  lat: 23.2599
+  lon: 77.4126
+  stations:
+  - location_id: 10913
+    name: T T Nagar, Bhopal - MPPCB
+    lat: 23.233584
+    lon: 77.400574
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236016
+        unit: ppb
+      no2:
+        id: 12236018
+        unit: ppb
+      o3:
+        id: 12236019
+        unit: µg/m³
+      pm10:
+        id: 12236020
+        unit: µg/m³
+      pm25:
+        id: 12236021
+        unit: µg/m³
+      so2:
+        id: 12236023
+        unit: ppb
+    last_seen: '2026-12-02T01:15:00+00:00'
+  - location_id: 361378
+    name: Paryavaran Parisar, Bhopal - MPPCB
+    lat: 23.210494
+    lon: 77.425409
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12237353
+        unit: ppb
+      no2:
+        id: 12237355
+        unit: ppb
+      o3:
+        id: 12237356
+        unit: µg/m³
+      pm10:
+        id: 12237357
+        unit: µg/m³
+      pm25:
+        id: 12237358
+        unit: µg/m³
+      so2:
+        id: 12237360
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+  - location_id: 3409413
+    name: Idgah Hills, Bhopal - MPPCB
+    lat: 23.264758999999998
+    lon: 77.381568
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12237806
+        unit: ppb
+      no2:
+        id: 12237808
+        unit: ppb
+      o3:
+        id: 12237809
+        unit: µg/m³
+      pm10:
+        id: 12237810
+        unit: µg/m³
+      pm25:
+        id: 12237811
+        unit: µg/m³
+      so2:
+        id: 12237813
+        unit: ppb
+    last_seen: '2026-12-02T00:30:00+00:00'
+- name: Visakhapatnam
+  state: Andhra Pradesh
+  lat: 17.6868
+  lon: 83.2185
+  stations:
+  - location_id: 5628
+    name: GVM Corporation, Visakhapatnam - APPCB
+    lat: 17.722682
+    lon: 83.308197
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12235455
+        unit: ppb
+      no2:
+        id: 12235457
+        unit: ppb
+      o3:
+        id: 12235458
+        unit: µg/m³
+      pm10:
+        id: 12235459
+        unit: µg/m³
+      pm25:
+        id: 12235460
+        unit: µg/m³
+      so2:
+        id: 12235462
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+- name: Muzaffarpur
+  state: Bihar
+  lat: 26.1209
+  lon: 85.3647
+  stations:
+  - location_id: 229987
+    name: MIT-Daudpur Kothi, Muzaffarpur - BSPCB
+    lat: 26.1403345
+    lon: 85.3650192
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236724
+        unit: ppb
+      no2:
+        id: 12236726
+        unit: ppb
+      o3:
+        id: 12236727
+        unit: µg/m³
+      pm10:
+        id: 12239610
+        unit: µg/m³
+      pm25:
+        id: 12241395
+        unit: µg/m³
+      so2:
+        id: 12259967
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'
+  - location_id: 10823
+    name: Buddha Colony, Muzaffarpur - BSPCB
+    lat: 26.11442
+    lon: 85.39813
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236320
+        unit: ppb
+      no2:
+        id: 12236322
+        unit: ppb
+      o3:
+        id: 12236323
+        unit: µg/m³
+      pm10:
+        id: 12236324
+        unit: µg/m³
+      pm25:
+        id: 12236325
+        unit: µg/m³
+      so2:
+        id: 12236327
+        unit: ppb
+    last_seen: '2026-12-02T00:30:00+00:00'
+  - location_id: 5594
+    name: Muzaffarpur Collectorate, Muzaffarpur - BSPCB
+    lat: 26.1209
+    lon: 85.3647
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12235341
+        unit: ppb
+      no2:
+        id: 12235343
+        unit: ppb
+      o3:
+        id: 12235344
+        unit: µg/m³
+      pm25:
+        id: 12235345
+        unit: µg/m³
+      so2:
+        id: 12235347
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+- name: Thiruvananthapuram
+  state: Kerala
+  lat: 8.5241
+  lon: 76.9366
+  stations:
+  - location_id: 5646
+    name: Plammoodu, Thiruvananthapuram - Kerala PCB
+    lat: 8.5149093
+    lon: 76.9435879
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12235413
+        unit: ppb
+      no2:
+        id: 12235415
+        unit: ppb
+      o3:
+        id: 12235416
+        unit: µg/m³
+      pm10:
+        id: 12242968
+        unit: µg/m³
+      pm25:
+        id: 12235417
+        unit: µg/m³
+      so2:
+        id: 12235419
+        unit: ppb
+    last_seen: '2026-12-02T01:00:00+00:00'
+  - location_id: 8190
+    name: Kariavattom, Thiruvananthapuram - Kerala PCB
+    lat: 8.5637
+    lon: 76.8865
+    provider: CPCB
+    parameters:
+    - co
+    - no2
+    - o3
+    - pm10
+    - pm25
+    - so2
+    sensors:
+      co:
+        id: 12236168
+        unit: ppb
+      no2:
+        id: 12236170
+        unit: ppb
+      o3:
+        id: 12236171
+        unit: µg/m³
+      pm10:
+        id: 12236172
+        unit: µg/m³
+      pm25:
+        id: 12236173
+        unit: µg/m³
+      so2:
+        id: 12236175
+        unit: ppb
+    last_seen: '2026-12-02T00:45:00+00:00'

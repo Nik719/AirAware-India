@@ -1,0 +1,1085 @@
+{
+  "uid": "airaware-india",
+  "title": "AirAware India",
+  "tags": [
+    "airaware",
+    "aqi"
+  ],
+  "timezone": "Asia/Kolkata",
+  "editable": false,
+  "graphTooltip": 1,
+  "refresh": "15m",
+  "schemaVersion": 41,
+  "time": {
+    "from": "now-90d",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "15m",
+      "1h",
+      "6h"
+    ]
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "city",
+        "label": "City",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "airaware-pg"
+        },
+        "query": "select city from analytics_marts.dim_city order by city",
+        "definition": "select city from analytics_marts.dim_city order by city",
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "refresh": 1,
+        "sort": 1
+      }
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 100,
+      "type": "text",
+      "title": "",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 3
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "**Indian National AQI (CPCB)** for 20 cities from OpenAQ: rolling 24 h averages (8 h for O3 and CO), valid only with 3+ pollutants incl. PM. <span style='background:#009865;color:#fff;padding:0 6px'>Good 0-50</span> <span style='background:#84CF33;padding:0 6px'>Satisfactory 51-100</span> <span style='background:#FFFF00;padding:0 6px'>Moderate 101-200</span> <span style='background:#FF9933;padding:0 6px'>Poor 201-300</span> <span style='background:#FF0000;color:#fff;padding:0 6px'>Very Poor 301-400</span> <span style='background:#C00000;color:#fff;padding:0 6px'>Severe 401-500</span> · Source data lags about 5 h; the archive (history) lands about 72 h late."
+      }
+    },
+    {
+      "id": 1,
+      "type": "bargauge",
+      "title": "Latest AQI by city",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "airaware-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 3,
+        "w": 10,
+        "h": 13
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "airaware-pg"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select city, aqi from (\n  select distinct on (city) city, aqi from analytics_marts.fct_city_aqi_hourly\n  where city in ($city) order by city, hour desc\n) t order by aqi desc"
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "showUnfilled": true,
+        "valueMode": "text",
+        "namePlacement": "left",
+        "sizing": "auto",
+        "reduceOptions": {
+          "values": true,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 500,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#009865",
+                "value": null
+              },
+              {
+                "color": "#84CF33",
+                "value": 51
+              },
+              {
+                "color": "#FFFF00",
+                "value": 101
+              },
+              {
+                "color": "#FF9933",
+                "value": 201
+              },
+              {
+                "color": "#FF0000",
+                "value": 301
+              },
+              {
+                "color": "#C00000",
+                "value": 401
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "displayName": "${__data.fields.city}"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "City ranking (latest valid hour)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "airaware-pg"
+      },
+      "gridPos": {
+        "x": 10,
+        "y": 3,
+        "w": 14,
+        "h": 13
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "airaware-pg"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select * from (\n  select distinct on (city)\n         city, aqi, category, dominant_pollutant, pollutants_used,\n         hour as as_of_ist,\n         round(extract(epoch from now() - hour) / 3600)::int as hours_old\n  from analytics_marts.fct_city_aqi_hourly\n  where city in ($city)\n  order by city, hour desc\n) t order by aqi desc"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "aqi"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "AQI"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#009865",
+                      "value": null
+                    },
+                    {
+                      "color": "#84CF33",
+                      "value": 51
+                    },
+                    {
+                      "color": "#FFFF00",
+                      "value": 101
+                    },
+                    {
+                      "color": "#FF9933",
+                      "value": 201
+                    },
+                    {
+                      "color": "#FF0000",
+                      "value": 301
+                    },
+                    {
+                      "color": "#C00000",
+                      "value": 401
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "category"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Good": {
+                        "color": "#009865",
+                        "index": 0
+                      },
+                      "Satisfactory": {
+                        "color": "#84CF33",
+                        "index": 1
+                      },
+                      "Moderate": {
+                        "color": "#FFFF00",
+                        "index": 2
+                      },
+                      "Poor": {
+                        "color": "#FF9933",
+                        "index": 3
+                      },
+                      "Very Poor": {
+                        "color": "#FF0000",
+                        "index": 4
+                      },
+                      "Severe": {
+                        "color": "#C00000",
+                        "index": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "dominant_pollutant"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Dominant"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pollutants_used"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Pollutants used"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "as_of_ist"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "As of (IST)"
+              },
+              {
+                "id": "unit",
+                "value": "time:DD MMM HH:mm"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "hours_old"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Age (h)"
+              },
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Daily AQI per city",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "airaware-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 16,
+        "h": 11
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "airaware-pg"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select date_ist::timestamp as time, city as metric, aqi\nfrom analytics_marts.fct_city_aqi_daily\nwhere city in ($city) and $__timeFilter(date_ist::timestamp)\norder by 1"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 500,
+          "unit": "none",
+          "custom": {
+            "lineWidth": 2,
+            "pointSize": 4,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "thresholdsStyle": {
+              "mode": "dashed+area"
+            },
+            "fillOpacity": 0
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#009865",
+                "value": null
+              },
+              {
+                "color": "#84CF33",
+                "value": 51
+              },
+              {
+                "color": "#FFFF00",
+                "value": 101
+              },
+              {
+                "color": "#FF9933",
+                "value": 201
+              },
+              {
+                "color": "#FF0000",
+                "value": 301
+              },
+              {
+                "color": "#C00000",
+                "value": 401
+              }
+            ]
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "type": "barchart",
+      "title": "Days per AQI category (selected range)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "airaware-pg"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 16,
+        "w": 8,
+        "h": 11
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "airaware-pg"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select city,\n  count(*) filter (where category = 'Good')         as \"Good\",\n  count(*) filter (where category = 'Satisfactory') as \"Satisfactory\",\n  count(*) filter (where category = 'Moderate')     as \"Moderate\",\n  count(*) filter (where category = 'Poor')         as \"Poor\",\n  count(*) filter (where category = 'Very Poor')    as \"Very Poor\",\n  count(*) filter (where category = 'Severe')       as \"Severe\"\nfrom analytics_marts.fct_city_aqi_daily\nwhere city in ($city) and $__timeFilter(date_ist::timestamp)\ngroup by city\norder by count(*) filter (where category in ('Poor', 'Very Poor', 'Severe')) desc, city"
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "stacking": "normal",
+        "showValue": "never",
+        "barWidth": 0.8,
+        "xTickLabelSpacing": 0,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 90,
+            "lineWidth": 0
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Good"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#009865"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Satisfactory"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#84CF33"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Moderate"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFFF00"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Poor"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9933"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Very Poor"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF0000"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severe"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#C00000"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "PM2.5 daily average (µg/m³), dashed line = 24 h standard (60)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "airaware-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 27,
+        "w": 16,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "airaware-pg"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select date_ist::timestamp as time, city as metric, round(daily_avg::numeric, 1) as pm25\nfrom analytics_marts.fct_city_pollutant_daily\nwhere parameter = 'pm25' and city in ($city) and $__timeFilter(date_ist::timestamp)\norder by 1"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: µg/m³",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 60
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "type": "piechart",
+      "title": "Dominant pollutant (city-days, selected range)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "airaware-pg"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 27,
+        "w": 8,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "airaware-pg"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select dominant_pollutant as metric, count(*) as days\nfrom analytics_marts.fct_city_aqi_daily\nwhere city in ($city) and $__timeFilter(date_ist::timestamp)\ngroup by 1 order by 2 desc"
+        }
+      ],
+      "options": {
+        "pieType": "donut",
+        "displayLabels": [
+          "name",
+          "percent"
+        ],
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "values": [
+            "value"
+          ],
+          "showLegend": true
+        },
+        "reduceOptions": {
+          "values": true,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "displayName": "${__data.fields.metric}"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "type": "geomap",
+      "title": "Stations (colour = city's latest AQI)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "airaware-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 37,
+        "w": 12,
+        "h": 13
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "airaware-pg"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select s.station_name, s.city, s.lat as latitude, s.lon as longitude, a.aqi\nfrom analytics_marts.dim_station s\nleft join (select distinct on (city) city, aqi from analytics_marts.fct_city_aqi_hourly order by city, hour desc) a using (city)\nwhere s.city in ($city)"
+        }
+      ],
+      "options": {
+        "view": {
+          "id": "coords",
+          "lat": 22.5,
+          "lon": 80.5,
+          "zoom": 4.1
+        },
+        "controls": {
+          "showZoom": true,
+          "mouseWheelZoom": false
+        },
+        "basemap": {
+          "type": "xyz",
+          "name": "OpenStreetMap",
+          "config": {
+            "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+            "attribution": "© OpenStreetMap contributors"
+          }
+        },
+        "layers": [
+          {
+            "type": "markers",
+            "name": "Stations",
+            "tooltip": true,
+            "location": {
+              "mode": "coords",
+              "latitude": "latitude",
+              "longitude": "longitude"
+            },
+            "config": {
+              "showLegend": true,
+              "style": {
+                "size": {
+                  "fixed": 7
+                },
+                "color": {
+                  "field": "aqi"
+                },
+                "opacity": 0.85
+              }
+            }
+          }
+        ],
+        "tooltip": {
+          "mode": "details"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#009865",
+                "value": null
+              },
+              {
+                "color": "#84CF33",
+                "value": 51
+              },
+              {
+                "color": "#FFFF00",
+                "value": 101
+              },
+              {
+                "color": "#FF9933",
+                "value": 201
+              },
+              {
+                "color": "#FF0000",
+                "value": 301
+              },
+              {
+                "color": "#C00000",
+                "value": 401
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Data freshness by city",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "airaware-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 37,
+        "w": 12,
+        "h": 13
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "airaware-pg"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with stream as (\n  select s.city, max(r.measured_at) as last_stream\n  from raw.stream_readings r join raw.stations s using (location_id) group by 1\n), archive as (\n  select city, max(hour) as last_archive\n  from analytics_intermediate.int_hourly_readings where source = 'archive' group by 1\n), silent as (\n  select city, count(*) filter (where last_seen is null or last_seen < now() - interval '24 hours') as silent_24h,\n         count(*) as stations\n  from analytics_marts.dim_station group by 1\n)\nselect c.city, si.stations, si.silent_24h as \"silent >24h\",\n       st.last_stream as \"last stream (IST)\",\n       round(extract(epoch from now() - st.last_stream) / 3600)::int as \"stream age h\",\n       ar.last_archive as \"last archive (IST)\"\nfrom analytics_marts.dim_city c\nleft join stream st using (city) left join archive ar using (city) left join silent si using (city)\nwhere c.city in ($city)\norder by \"stream age h\" desc nulls first, c.city"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "IST"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:DD MMM HH:mm"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "stream age h"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 12
+                    },
+                    {
+                      "color": "red",
+                      "value": 48
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "silent >24h"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Sensor-hours loaded per day (archive vs stream; gaps = missing upstream data)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "airaware-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 50,
+        "w": 14,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "airaware-pg"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select date_trunc('day', hour) as time, source as metric, count(*) as sensor_hours\nfrom analytics_intermediate.int_hourly_readings\nwhere $__timeFilter(hour)\ngroup by 1, 2 order by 1"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "stacking": {
+              "mode": "normal"
+            },
+            "lineWidth": 0
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Data quality: sensors losing >5% of hours to QC (stuck values, PM2.5 > PM10)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "airaware-pg"
+      },
+      "gridPos": {
+        "x": 14,
+        "y": 50,
+        "w": 10,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "airaware-pg"
+          },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select city, sensor_id, parameter, count(*) as hours,\n       sum((not passes_qc)::int) as rejected,\n       round(100.0 * sum((not passes_qc)::int) / count(*), 1) as \"% rejected\"\nfrom analytics_intermediate.int_hourly_readings_qc\nwhere city in ($city) and $__timeFilter(hour)\ngroup by 1, 2, 3\nhaving sum((not passes_qc)::int) > 0.05 * count(*)\norder by 6 desc"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "% rejected"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "orange",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 20
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

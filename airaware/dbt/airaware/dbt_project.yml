@@ -1,0 +1,43 @@
+name: airaware
+version: "1.0.0"
+config-version: 2
+profile: airaware
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages"]
+# Inside Airflow packages live in the image (/opt/dbt-packages), not on the Windows bind mount.
+packages-install-path: "{{ env_var('DBT_PACKAGES_INSTALL_PATH', 'dbt_packages') }}"
+
+vars:
+  # Hourly averages need this many hours inside the window (CPCB: 16 of 24; 6 of 8 mirrors it).
+  min_hours_24h: 16
+  min_hours_8h: 6
+  # Incremental hourly models rebuild this many trailing days on each run (archive patches land late).
+  lookback_days: 10
+  # A PM sensor repeating the same hourly value this many hours in a row is treated as stuck.
+  flatline_hours: 8
+
+# Grafana reads through a read-only role (created by airflow-init in docker-compose.yml).
+on-run-end:
+  - "{% for s in ['staging', 'intermediate', 'marts'] %}grant usage on schema {{ target.schema }}_{{ s }} to grafana_ro;{% endfor %}"
+
+models:
+  airaware:
+    +grants:
+      select: ['grafana_ro']
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  airaware:
+    +schema: reference

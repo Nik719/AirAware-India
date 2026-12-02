@@ -1,0 +1,88 @@
+version: 2
+
+x-aqi-columns: &aqi_columns
+  - name: aqi
+    description: Indian NAQI (CPCB), 0-500.
+    data_tests:
+      - not_null
+      - dbt_utils.accepted_range:
+          arguments: {min_value: 0, max_value: 500}
+  - name: category
+    data_tests:
+      - not_null
+      - accepted_values:
+          arguments:
+            values: ['Good', 'Satisfactory', 'Moderate', 'Poor', 'Very Poor', 'Severe']
+  - name: dominant_pollutant
+    data_tests:
+      - accepted_values:
+          arguments:
+            values: ['pm25', 'pm10', 'no2', 'so2', 'o3', 'co', 'nh3']
+  - name: pollutant_count
+    description: Pollutants with enough hours; CPCB needs at least 3 including PM2.5 or PM10.
+    data_tests:
+      - dbt_utils.accepted_range:
+          arguments: {min_value: 3}
+
+models:
+  - name: dim_city
+    columns:
+      - name: city
+        data_tests: [unique, not_null]
+      - name: station_count
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments: {min_value: 1}
+
+  - name: dim_station
+    columns:
+      - name: location_id
+        data_tests: [unique, not_null]
+      - name: city
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_city')
+                field: city
+
+  - name: fct_city_pollutant_daily
+    columns:
+      - name: parameter
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['pm25', 'pm10', 'no2', 'so2', 'o3', 'co', 'nh3']
+      - name: hours_covered
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments: {min_value: 1, max_value: 24}
+      - name: daily_avg
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments: {min_value: 0}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [city, date_ist, parameter]
+
+  - name: fct_city_aqi_hourly
+    description: Rolling NAQI per city-hour; drives the Severe alert.
+    columns: *aqi_columns
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [city, hour]
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "pollutants_used like '%pm%'"
+
+  - name: fct_city_aqi_daily
+    description: Daily NAQI per city (IST day).
+    columns: *aqi_columns
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [city, date_ist]
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "pollutants_used like '%pm%'"

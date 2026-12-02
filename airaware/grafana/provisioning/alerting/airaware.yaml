@@ -1,0 +1,89 @@
+apiVersion: 1
+
+# Telegram: put TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in airaware/.env, then
+# `docker compose up -d grafana`. The __TELEGRAM_*__ placeholders are filled in at container
+# start by the grafana service's entrypoint (docker-compose.yml), inside quotes. Grafana's own
+# $VAR expansion turns a numeric chat id into a number, which the Telegram integration rejects.
+contactPoints:
+  - orgId: 1
+    name: telegram-airaware
+    receivers:
+      - uid: telegram-airaware
+        type: telegram
+        disableResolveMessage: false
+        settings:
+          bottoken: "__TELEGRAM_BOT_TOKEN__"
+          chatid: "__TELEGRAM_CHAT_ID__"
+          message: '{{ template "airaware.telegram" . }}'
+          disable_web_page_preview: true
+
+templates:
+  - orgId: 1
+    name: airaware.telegram
+    template: |
+      {{ define "airaware.telegram" -}}
+      {{ range .Alerts.Firing -}}
+      SEVERE AIR QUALITY: {{ .Labels.city }}
+      AQI {{ .Annotations.aqi }} (Severe is 401+), dominant pollutant {{ .Labels.dominant_pollutant }}
+      Since {{ .StartsAt | tz "Asia/Kolkata" | date "02 Jan 2006 15:04" }} IST
+      {{ .Annotations.description }}
+      {{ end -}}
+      {{ range .Alerts.Resolved -}}
+      Resolved: {{ .Labels.city }} is no longer Severe ({{ .EndsAt | tz "Asia/Kolkata" | date "02 Jan 15:04" }} IST)
+      {{ end -}}
+      {{- end }}
+
+policies:
+  - orgId: 1
+    receiver: telegram-airaware
+    group_by: ['alertname', 'city']
+    group_wait: 30s
+    group_interval: 15m
+    repeat_interval: 6h
+
+groups:
+  - orgId: 1
+    name: airaware-severe
+    folder: AirAware
+    interval: 15m
+    rules:
+      - uid: airaware-severe-aqi
+        title: City AQI Severe (>= 401)
+        condition: C
+        for: 30m          # Severe on 3 evaluations in a row before notifying (no flapping)
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: critical
+          team: airaware
+        annotations:
+          summary: '{{ index .Labels "city" }} rolling AQI is {{ index .Values "B" }} (Severe)'
+          aqi: '{{ index .Values "B" }}'
+          description: 'Rolling 24h/8h Indian NAQI from fct_city_aqi_hourly (OpenAQ data lags ~5 h).'
+        data:
+          - refId: A
+            datasourceUid: airaware-pg
+            relativeTimeRange: {from: 21600, to: 0}
+            model:
+              refId: A
+              format: table
+              rawQuery: true
+              editorMode: code
+              rawSql: |
+                -- Latest rolling AQI per city, only if it is from the last 12 hours.
+                select distinct on (city)
+                    city, dominant_pollutant, aqi::float as value
+                from analytics_marts.fct_city_aqi_hourly
+                where hour > now() - interval '12 hours'
+                order by city, hour desc
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last, settings: {mode: dropNN}}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: gt, params: [400]}

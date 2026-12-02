@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: int_hourly_readings
+    description: Hourly mean per sensor; archive preferred over stream for the same sensor-hour.
+    columns:
+      - name: sensor_id
+        data_tests: [not_null]
+      - name: hour
+        data_tests: [not_null]
+      - name: city
+        data_tests: [not_null]
+      - name: value
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments: {min_value: 0}
+      - name: source
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['archive', 'stream']
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [sensor_id, hour]
+
+  - name: int_city_pollutant_hourly
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [city, parameter, hour]
+
+  - name: int_pollutant_rolling
+    columns:
+      - name: hours_covered
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments: {min_value: 1, max_value: 24}
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [city, parameter, hour]
+
+  - name: int_hourly_readings_qc
+    description: int_hourly_readings plus quality flags; only passes_qc rows feed the AQI.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [sensor_id, hour]

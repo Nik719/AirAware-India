@@ -1,0 +1,14 @@
+{
+  "5586": [
+    {"datetime": {"utc": "2026-12-02T01:15:00Z", "local": "2026-12-02T06:45:00+05:30"}, "value": 302.67,
+     "coordinates": {"latitude": 28.5504249, "longitude": 77.2159377}, "sensorsId": 12234768, "locationsId": 5586},
+    {"datetime": {"utc": "2026-12-02T01:15:00Z", "local": "2026-12-02T06:45:00+05:30"}, "value": 58.86,
+     "coordinates": {"latitude": 28.5504249, "longitude": 77.2159377}, "sensorsId": 12234766, "locationsId": 5586},
+    {"datetime": {"utc": "2026-12-02T01:15:00Z", "local": "2026-12-02T06:45:00+05:30"}, "value": 41.2,
+     "coordinates": {"latitude": 28.5504249, "longitude": 77.2159377}, "sensorsId": 99999999, "locationsId": 5586},
+    {"datetime": {"utc": "2026-12-02T01:15:00Z", "local": "2026-12-02T06:45:00+05:30"}, "value": null,
+     "coordinates": {"latitude": 28.5504249, "longitude": 77.2159377}, "sensorsId": 12234767, "locationsId": 5586},
+    {"datetime": null, "value": 12.0,
+     "coordinates": {"latitude": 28.5504249, "longitude": 77.2159377}, "sensorsId": 12234764, "locationsId": 5586}
+  ]
+}

@@ -1,0 +1,85 @@
+pollutant,concentration,expected_subindex,expected_category,source
+pm25,0,0,Good,test_aqi.py
+pm25,30,50,Good,test_aqi.py
+pm25,60,100,Satisfactory,test_aqi.py
+pm25,75,150,Moderate,test_aqi.py
+pm25,120,300,Poor,test_aqi.py
+pm25,250,400,Very Poor,test_aqi.py
+pm25,251,401,Severe,test_aqi.py
+pm25,2000,500,Severe,test_aqi.py
+pm10,100,100,Satisfactory,test_aqi.py
+pm10,175,150,Moderate,test_aqi.py
+pm10,431,401,Severe,test_aqi.py
+no2,180,200,Moderate,test_aqi.py
+o3,168,200,Moderate,test_aqi.py
+co,1.0,50,Good,test_aqi.py
+co,10,200,Moderate,test_aqi.py
+so2,1600,400,Very Poor,test_aqi.py
+nh3,400,100,Satisfactory,test_aqi.py
+pm25,75.25,151,Moderate,test_aqi.py
+pm10,50,50,Good,band edge
+pm10,25.37,25,Good,band middle
+pm10,75.37,75,Satisfactory,band middle
+pm10,250,200,Moderate,band edge
+pm10,175.37,150,Moderate,band middle
+pm10,350,300,Poor,band edge
+pm10,300.37,250,Poor,band middle
+pm10,430,400,Very Poor,band edge
+pm10,390.37,350,Very Poor,band middle
+pm10,473.00000000000006,454,Severe,above top
+pm25,15.37,26,Good,band middle
+pm25,45.37,76,Satisfactory,band middle
+pm25,90,200,Moderate,band edge
+pm25,75.37,151,Moderate,band middle
+pm25,105.37,251,Poor,band middle
+pm25,185.37,350,Very Poor,band middle
+pm25,275.0,419,Severe,above top
+no2,40,50,Good,band edge
+no2,20.37,25,Good,band middle
+no2,80,100,Satisfactory,band edge
+no2,60.37,75,Satisfactory,band middle
+no2,130.37,150,Moderate,band middle
+no2,280,300,Poor,band edge
+no2,230.37,250,Poor,band middle
+no2,400,400,Very Poor,band edge
+no2,340.37,350,Very Poor,band middle
+no2,440.00000000000006,433,Severe,above top
+o3,50,50,Good,band edge
+o3,25.37,25,Good,band middle
+o3,100,100,Satisfactory,band edge
+o3,75.37,75,Satisfactory,band middle
+o3,134.37,151,Moderate,band middle
+o3,208,300,Poor,band edge
+o3,188.37,251,Poor,band middle
+o3,748,400,Very Poor,band edge
+o3,478.37,350,Very Poor,band middle
+o3,822.8000000000001,414,Severe,above top
+co,0.87,44,Good,band middle
+co,2.0,100,Satisfactory,band edge
+co,1.87,94,Satisfactory,band middle
+co,6.37,155,Moderate,band middle
+co,17,300,Poor,band edge
+co,13.87,255,Poor,band middle
+co,34,400,Very Poor,band edge
+co,25.87,352,Very Poor,band middle
+co,37.400000000000006,420,Severe,above top
+so2,40,50,Good,band edge
+so2,20.37,25,Good,band middle
+so2,80,100,Satisfactory,band edge
+so2,60.37,75,Satisfactory,band middle
+so2,380,200,Moderate,band edge
+so2,230.37,150,Moderate,band middle
+so2,800,300,Poor,band edge
+so2,590.37,250,Poor,band middle
+so2,1200.37,350,Very Poor,band middle
+so2,1760.0000000000002,420,Severe,above top
+nh3,200,50,Good,band edge
+nh3,100.37,25,Good,band middle
+nh3,300.37,75,Satisfactory,band middle
+nh3,800,200,Moderate,band edge
+nh3,600.37,150,Moderate,band middle
+nh3,1200,300,Poor,band edge
+nh3,1000.37,250,Poor,band middle
+nh3,1800,400,Very Poor,band edge
+nh3,1500.37,350,Very Poor,band middle
+nh3,1980.0000000000002,430,Severe,above top

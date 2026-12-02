@@ -1,0 +1,10 @@
+.env
+.venv/
+data/
+logs/
+tests/
+dbt/
+airflow/
+grafana/
+**/__pycache__/
+.pytest_cache/

@@ -1,0 +1,30 @@
+# Candidate cities. discover_stations.py searches OpenAQ within radius_m of each
+# centre and keeps cities with live PM2.5 stations. Goal: 15+ cities in config/cities.yaml.
+# Delhi and Patna are must-haves (from the project brief); the rest are picked for
+# population, pollution relevance and regional spread, with spares in case of poor coverage.
+radius_m: 25000          # OpenAQ v3 maximum search radius
+max_stations_per_city: 3
+active_within_days: 7
+must_have: [Delhi, Patna]
+
+cities:
+  - {name: Delhi,         state: Delhi,           lat: 28.6139, lon: 77.2090}
+  - {name: Patna,         state: Bihar,           lat: 25.5941, lon: 85.1376}
+  - {name: Mumbai,        state: Maharashtra,     lat: 19.0760, lon: 72.8777}
+  - {name: Kolkata,       state: West Bengal,     lat: 22.5726, lon: 88.3639}
+  - {name: Chennai,       state: Tamil Nadu,      lat: 13.0827, lon: 80.2707}
+  - {name: Bengaluru,     state: Karnataka,       lat: 12.9716, lon: 77.5946}
+  - {name: Hyderabad,     state: Telangana,       lat: 17.3850, lon: 78.4867}
+  - {name: Ahmedabad,     state: Gujarat,         lat: 23.0225, lon: 72.5714}
+  - {name: Pune,          state: Maharashtra,     lat: 18.5204, lon: 73.8567}
+  - {name: Lucknow,       state: Uttar Pradesh,   lat: 26.8467, lon: 80.9462}
+  - {name: Kanpur,        state: Uttar Pradesh,   lat: 26.4499, lon: 80.3319}
+  - {name: Jaipur,        state: Rajasthan,       lat: 26.9124, lon: 75.7873}
+  - {name: Chandigarh,    state: Chandigarh,      lat: 30.7333, lon: 76.7794}
+  - {name: Guwahati,      state: Assam,           lat: 26.1445, lon: 91.7362}
+  - {name: Varanasi,      state: Uttar Pradesh,   lat: 25.3176, lon: 82.9739}
+  - {name: Gurugram,      state: Haryana,         lat: 28.4595, lon: 77.0266}
+  - {name: Bhopal,        state: Madhya Pradesh,  lat: 23.2599, lon: 77.4126}
+  - {name: Visakhapatnam, state: Andhra Pradesh,  lat: 17.6868, lon: 83.2185}
+  - {name: Muzaffarpur,   state: Bihar,           lat: 26.1209, lon: 85.3647}
+  - {name: Thiruvananthapuram, state: Kerala,     lat: 8.5241,  lon: 76.9366}

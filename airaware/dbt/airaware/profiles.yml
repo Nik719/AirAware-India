@@ -1,0 +1,14 @@
+# Connection comes from environment variables only (no secrets in this file).
+# Inside Airflow: POSTGRES_HOST=postgres, POSTGRES_PORT=5432 (set by docker compose).
+airaware:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5434') | int }}"
+      user: "{{ env_var('POSTGRES_USER', 'airaware') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'airaware') }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'airaware') }}"
+      schema: analytics
+      threads: 4

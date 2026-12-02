@@ -1,0 +1,8 @@
+requests==2.32.3
+PyYAML==6.0.3
+python-dotenv==1.2.1
+confluent-kafka==2.14.0
+pyarrow==25.0.0
+boto3==1.44.10
+psycopg[binary]==3.3.7
+pytest==8.3.4

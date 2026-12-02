@@ -1,0 +1,15 @@
+version: 2
+
+seeds:
+  - name: cities
+    description: Candidate cities from config/target_cities.yaml.
+    columns:
+      - name: city
+        data_tests: [unique, not_null]
+  - name: naqi_parity_cases
+    description: >
+      Concentration -> sub-index cases computed by ingestion/aqi.py (incl. the hand-checked
+      cases in tests/test_aqi.py). tests/assert_naqi_macro_parity.sql checks the SQL macro
+      against them; pytest checks the seed against Python.
+    config:
+      column_types: {concentration: double precision, expected_subindex: integer}

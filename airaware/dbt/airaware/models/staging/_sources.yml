@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Landed data written by the Python ingestion (Kafka consumer, archive backfill, discovery).
+    tables:
+      - name: stream_readings
+        description: Latest readings from the Kafka consumer (last ~3 days matter).
+        loaded_at_field: measured_at
+        # OpenAQ's CPCB "latest" lags ~5 h and some sensors 1-4 days.
+        freshness:
+          warn_after: {count: 12, period: hour}
+          error_after: {count: 48, period: hour}
+      - name: archive_readings
+        description: OpenAQ S3 archive, loaded by the backfill_archive DAG (authoritative history).
+      - name: stations
+        description: Chosen stations per city, from config/cities.yaml.
