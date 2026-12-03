@@ -2,7 +2,7 @@
 
 Hourly air-quality pipeline for 20 Indian cities: OpenAQ → Kafka → S3 (Parquet) → Postgres → dbt → Grafana. It sends a Telegram alert when a city reaches **Severe** on India's National AQI.
 
-![AirAware India dashboard](docs/screenshots/dashboard-top.png)
+![AirAware India dashboard](airaware/docs/screenshots/dashboard-top.png)
 
 Plan: [../Plan/build-plan.md](../Plan/build-plan.md) · Decisions log: [../Plan/decisions.md](../Plan/decisions.md) · Research: [../Research/research-notes.md](../Research/research-notes.md)
 
