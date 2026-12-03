@@ -4,7 +4,7 @@ Hourly air-quality pipeline for 20 Indian cities: OpenAQ → Kafka → S3 (Parqu
 
 ![AirAware India dashboard](airaware/docs/screenshots/dashboard-top.png)
 
-Plan: [../Plan/build-plan.md](../Plan/build-plan.md) · Decisions log: [../Plan/decisions.md](../Plan/decisions.md) · Research: [../Research/research-notes.md](../Research/research-notes.md)
+Plan: [Plan/build-plan.md](Plan/build-plan.md) · Decisions log: [Plan/decisions.md](Plan/decisions.md) · Research: [Research/research-notes.md](Research/research-notes.md)
 
 ## Status
 | Day | Scope | State |
