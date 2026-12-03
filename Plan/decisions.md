@@ -94,5 +94,7 @@ _Decided 2 Dec 2026. NIK said "use the recommended"; the rest are defaults Claud
   - `$$` escaping isn't undone in alert annotations, so the annotations use `index .Labels "city"` instead of `$labels`.
 - **Right now the alert sees no recent data, and the "latest" panels show 28-29 Nov.** The archive for 29 Nov onward isn't published yet, and the stream only started on 2 Dec. The hourly AQI needs 16 of 24 hours, so it catches up about 16 hours after the stream started.
 - **Telegram delivery confirmed:** the bot @Nik_air_aware_alert_bot is set up, and NIK got the Grafana test message ("SEVERE AIR QUALITY: Test City, AQI 412") on their phone at about 13:59 IST.
+- **Kafka persistence fixed (3 Dec):** the apache/kafka image wrote to /tmp, so `docker compose down` wiped the topic. `KAFKA_LOG_DIRS` now points at the `kafkadata` volume. Checked: after recreating Kafka the topic, its offsets (119/107/107) and the consumer's committed position (lag 0) were all still there.
+- **`.env` made explicit:** Postgres, Kafka and web-login keys added with the values in use. Containers still get the in-network hosts (postgres:5432, kafka:29092) from compose.
 - **README:** Mermaid architecture, Windows from-scratch steps, ports table, trade-offs, data-quality test summary, known limitations and 8 interview Q&As.
 
